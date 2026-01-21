@@ -1,0 +1,54 @@
+# Enterprise Jarvis Configuration
+# Production-ready RAG system for AMD CPU hardware
+
+# Embedding Model Configuration
+embeddings:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"  # Fast, lightweight, CPU-optimized
+  device: "cpu"
+  batch_size: 32
+  max_seq_length: 256
+  normalize_embeddings: true
+
+# Vector Database Configuration (Pinecone)
+vector_db:
+  provider: "pinecone"
+  index_name: "enterprise-jarvis"
+  dimension: 384  # Matches all-MiniLM-L6-v2 output
+  metric: "cosine"
+  top_k: 5  # Number of documents to retrieve
+  namespace: "default"
+
+# LLM Configuration
+llm:
+  provider: "openai"  # Swappable: openai, azure, local
+  model: "gpt-3.5-turbo"
+  temperature: 0.7
+  max_tokens: 500
+  timeout: 30
+
+# Document Processing
+document_processing:
+  chunk_size: 512
+  chunk_overlap: 50
+  separators: ["\n\n", "\n", ". ", " "]
+  supported_formats: ["txt", "pdf", "docx", "md"]
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  log_level: "info"
+
+# Streamlit UI
+ui:
+  title: "Enterprise Jarvis"
+  subtitle: "AI-Powered Knowledge Assistant"
+  page_icon: "🤖"
+  layout: "centered"
+
+# System Settings
+system:
+  log_level: "INFO"
+  max_upload_size_mb: 10
+  cache_enabled: true
